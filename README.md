@@ -104,6 +104,18 @@ Module conventions, typography and the light/dark design tokens.
 Production builds use `output: "export"` and are served from `out/` on
 Cloudflare Pages. The canonical domain is `https://superpdf.milinds.dev`.
 
+Search and indexing notes:
+
+- Contact addresses are rendered by a client component (`EmailLink`) so they
+  never appear in server HTML. Cloudflare's Email Address Obfuscation rewrites
+  plain addresses to `/cdn-cgi/l/email-protection`, which returns 404 on Pages;
+  keeping addresses out of the HTML prevents those broken links. Do not add a
+  plain `mailto:` link or email string to a server component.
+- `public/_redirects` redirects a stale content-hashed font URL that Googlebot
+  still requests from cached HTML. Keep the stable copy in `public/fonts/`.
+- `robots.txt` disallows `/cdn-cgi/` so Cloudflare's internal paths are never
+  crawled as pages.
+
 ## Reporting issues
 
 Public Beta feedback is welcome at

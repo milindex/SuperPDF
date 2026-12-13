@@ -261,7 +261,7 @@ export interface RemoveMetadataPayload {
 }
 
 /**
- * Change PDF Info — edit document metadata (title, author, subject, keywords).
+ * Edit PDF Metadata — edit document metadata (title, author, subject, keywords).
  * UI → SW: `{ type: "edit-metadata", payload: { buffer, title?, author?, subject?, keywords? } }`
  * SW → UI: `Uint8Array` of the document with updated metadata.
  */

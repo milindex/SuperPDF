@@ -226,7 +226,7 @@ export const toolsRegistry: ToolDefinition[] = [
   {
     id: "edit-metadata",
     slug: "edit-metadata",
-    name: "Change PDF Info",
+    name: "Edit PDF Metadata",
     description: "Edit the document title, author, and keywords.",
     category: "Security",
     icon: "edit",

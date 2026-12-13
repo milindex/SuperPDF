@@ -52,6 +52,12 @@ No third mode without an ADR in `docs/adr/`.
   present. `FilePreviewRail` lazily renders the first PDF page with pdf.js;
   `DragNDropRegion` accepts `file`/`fileCount` and collapses after selection.
   Every drag-and-drop tool page passes its current file state.
+- **Tool guides** (`components/ToolGuide`): server-rendered content below each
+  tool. Hand-written guides in `src/data/tool-guides.ts` cover the metadata
+  cluster; other tools get a related-tools block. This keeps a tool page from
+  being only an interactive control for search engines.
+- **Contact email** (`components/EmailLink`): renders the address after mount so
+  Cloudflare Email Obfuscation never rewrites it into a `/cdn-cgi/` link.
 - **FAQ search** (`src/lib/faq-search.ts` + `app/faq/FaqBrowser.tsx`): wildcard
   (`*`, `?`) matching, edit-distance tolerance, ranked results and
   nearest-question suggestions.

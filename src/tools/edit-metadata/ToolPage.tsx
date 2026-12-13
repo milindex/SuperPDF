@@ -68,7 +68,7 @@ export default function EditMetadataTool() {
   return (
     <ToolLayout>
       <ToolHeader
-        title="Change PDF Info"
+        title="Edit PDF Metadata"
         description="Edit the document title, author, and keywords."
       />
 

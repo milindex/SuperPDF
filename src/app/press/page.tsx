@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmailLink from "@/components/EmailLink/EmailLink";
 import StaticPage from "@/components/StaticPage/StaticPage";
 import { pressBoilerplate, pressFacts } from "@/data/page-content";
 import { LEGAL_LAST_UPDATED, pageMetadata } from "@/lib/seo";
@@ -42,8 +43,7 @@ export default function PressPage() {
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Press contact</h2>
         <p className={styles.contact}>
-          For media inquiries, email{" "}
-          <a href="mailto:connect@milinds.dev">connect@milinds.dev</a>.
+          For media inquiries, email <EmailLink label="us" />.
         </p>
       </section>
 

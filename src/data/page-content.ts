@@ -203,7 +203,7 @@ export const fullFaqs: Faq[] = [
     category: "Support",
     question: "How do I report a bug or request a feature?",
     answer:
-      "Use the contact page or email connect@milinds.dev. Include the tool name, browser version, and what happened.",
+      "Use the contact page to send the bug report. Include the tool name, browser version, and what happened.",
   },
   {
     category: "Support",
@@ -264,36 +264,42 @@ export const businessBenefits = [
 export const educationUseCases = [
   {
     icon: "pdf-to-word",
+    slug: "pdf-to-word",
     title: "Edit lecture handouts",
     description:
       "Turn a PDF handout into an editable Word file, or send it back as a PDF for distribution.",
   },
   {
     icon: "merge",
+    slug: "merge-pdf",
     title: "Build a reading pack",
     description:
       "Merge the reading list, handouts, and lab sheets into one study file.",
   },
   {
     icon: "ocr",
+    slug: "ocr-pdf",
     title: "Search the archive",
     description:
       "Make scanned articles and old papers searchable with OCR in the browser.",
   },
   {
     icon: "scan",
+    slug: "scan-to-pdf",
     title: "Scan from a phone",
     description:
       "Use the camera to capture a worksheet and save it as a clean PDF.",
   },
   {
     icon: "fill-forms",
+    slug: "fill-forms",
     title: "Fill in a form",
     description:
       "Complete a digital application without printing it first.",
   },
   {
     icon: "protect",
+    slug: "protect",
     title: "Protect student work",
     description:
       "Password-protect a submission before sharing it, with the file staying on the device.",

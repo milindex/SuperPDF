@@ -24,8 +24,8 @@ export default function PrivacyPage() {
         Questions about this policy?{" "}
         <Link href="/contact" style={{ color: "var(--color-brand-strong)", textDecoration: "underline" }}>
           Contact us
-        </Link>{" "}
-        or email connect@milinds.dev.
+        </Link>
+        .
       </p>
     </StaticPage>
   );

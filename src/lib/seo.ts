@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { APP_VERSION } from "@/lib/version";
+import { CONTACT_EMAIL } from "@/lib/contact";
 /** Canonical origin for the site. Keep in sync with `metadataBase`. */
 export const SITE_URL = "https://superpdf.milinds.dev";
 export const SITE_NAME = "SuperPDF";
-export const SITE_EMAIL = "connect@milinds.dev";
+export const SITE_EMAIL = CONTACT_EMAIL;
 export const SITE_GITHUB = "https://github.com/milindex/SuperPDF";
 export const SITE_ISSUES = `${SITE_GITHUB}/issues`;
 export const SITE_KOFI = "https://ko-fi.com/D6N42AGXNQ";
@@ -173,6 +174,33 @@ export function softwareApplicationJsonLd({
       priceCurrency: "USD",
     },
     publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+/** A step-by-step guide, paired with a tool's long-form content. */
+export function howToJsonLd({
+  name,
+  description,
+  path,
+  steps,
+}: {
+  name: string;
+  description: string;
+  path: `/${string}`;
+  steps: { title: string; body: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name,
+    description,
+    url: absoluteUrl(path),
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.body,
+    })),
   };
 }
 

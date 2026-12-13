@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import EmailLink from "@/components/EmailLink/EmailLink";
 import StaticPage from "@/components/StaticPage/StaticPage";
+import { contactMailto } from "@/lib/contact";
 import styles from "./page.module.scss";
 
 export default function ContactPage() {
@@ -12,9 +14,9 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Contact from ${name || "a visitor"}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:connect@milinds.dev?subject=${subject}&body=${body}`;
+    const subject = `Contact from ${name || "a visitor"}`;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = contactMailto({ subject, body });
     setSent(true);
   };
 
@@ -81,8 +83,7 @@ export default function ContactPage() {
         <div className={styles.info}>
           <h2 className={styles.infoTitle}>Other ways to reach us</h2>
           <p className={styles.infoText}>
-            <strong>Email:</strong>{" "}
-            <a href="mailto:connect@milinds.dev">connect@milinds.dev</a>
+            <strong>Email:</strong> <EmailLink />
           </p>
           <p className={styles.infoText}>
             <strong>Response time:</strong> we aim to reply within 2 business

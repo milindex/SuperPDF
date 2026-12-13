@@ -12,7 +12,7 @@ export const privacySections = [
     heading: "1. Who we are",
     body: [
       "SuperPDF is a browser-based PDF toolkit published at superpdf.milinds.dev and operated by Milind Sonawane. In this policy, “we” and “us” mean that operator, and “you” means the person using the site.",
-      "For any privacy question, write to connect@milinds.dev.",
+      "For any privacy question, use the contact page.",
     ],
   },
   {
@@ -79,7 +79,7 @@ export const privacySections = [
     body: [
       "Depending on where you live, you may have rights to access, correct, or delete personal information we hold about you. In practice that information is limited to any email you have sent us.",
       "You can clear all locally stored data at any time from the settings dialog or your browser settings. Blocking local storage does not stop the PDF tools from working; it only means preferences are not remembered.",
-      "To make a request, email connect@milinds.dev.",
+      "To make a request, use the contact page.",
     ],
   },
   {
@@ -166,7 +166,7 @@ export const termsSections = [
   {
     heading: "12. Contact",
     body: [
-      "Questions about these terms can go to connect@milinds.dev.",
+      "Questions about these terms can go through the contact page.",
     ],
   },
 ];
@@ -257,7 +257,7 @@ export const securitySections = [
   {
     heading: "6. Reporting a vulnerability",
     body: [
-      "If you believe you have found a security issue, email connect@milinds.dev with the details and steps to reproduce it. Please do not test against other people's files or run disruptive attacks.",
+      "If you believe you have found a security issue, report it through the contact page with the details and steps to reproduce it. Please do not test against other people's files or run disruptive attacks.",
       "We will acknowledge a report as soon as we can and keep you informed while it is investigated.",
     ],
   },

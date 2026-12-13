@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EmailLink from "@/components/EmailLink/EmailLink";
 import SuperPDFLogo from "@/components/logos/SuperPDFLogo";
 import SupportCta from "@/components/SupportCta/SupportCta";
 import AnalyticsPreview from "@/components/analytics/AnalyticsPreview";
@@ -47,9 +48,7 @@ export default function Footer() {
             <p className={styles.statement}>
               A private PDF toolkit. Your file never leaves your device.
             </p>
-            <a className={styles.email} href="mailto:connect@milinds.dev">
-              connect@milinds.dev
-            </a>
+            <EmailLink className={styles.email} />
             <SupportCta label="Buy me a coffee" />
           </div>
 

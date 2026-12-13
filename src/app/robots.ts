@@ -12,7 +12,9 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         // Service-worker fallback page: nothing to index.
         // Analytics dashboard: private stats, marked noindex in its layout.
-        disallow: ["/offline", "/analytics"],
+        // Cloudflare's internal paths (including email obfuscation) are not
+        // pages on this site and should not be crawled.
+        disallow: ["/offline", "/analytics", "/cdn-cgi/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

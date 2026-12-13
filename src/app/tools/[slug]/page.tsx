@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { toolsRegistry } from "@/registry/tools";
+import { toolGuides } from "@/data/tool-guides";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
+import { ToolGuide } from "@/components/ToolGuide/ToolGuide";
 import {
   breadcrumbJsonLd,
+  faqJsonLd,
+  howToJsonLd,
   pageMetadata,
   softwareApplicationJsonLd,
 } from "@/lib/seo";
@@ -39,6 +43,7 @@ export default async function ToolRoute({
   if (!tool) notFound();
 
   const path: `/${string}` = `/tools/${tool.slug}`;
+  const guide = toolGuides[tool.id];
 
   return (
     <>
@@ -62,11 +67,25 @@ export default async function ToolRoute({
           { name: tool.name, path },
         ])}
       />
+      {guide && (
+        <>
+          <JsonLd
+            data={howToJsonLd({
+              name: guide.heading,
+              description: guide.summary.join(" "),
+              path,
+              steps: guide.steps,
+            })}
+          />
+          <JsonLd data={faqJsonLd(guide.faq)} />
+        </>
+      )}
       <ToolRuntime
         toolId={tool.id}
         toolName={tool.name}
         status={tool.status}
       />
+      <ToolGuide tool={tool} guide={guide} />
     </>
   );
 }
